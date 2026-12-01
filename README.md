@@ -4,25 +4,30 @@
 [![Rank](https://make.fun/badge/u-kiencx-one-line-language-roast-2f3f1500/pranatakripto95/ember-language-roast/rank.svg)](https://make.fun/competitions/u-kiencx-one-line-language-roast-2f3f1500)
 [![Reward](https://make.fun/badge/u-kiencx-one-line-language-roast-2f3f1500/pranatakripto95/ember-language-roast/reward.svg)](https://make.fun/competitions/u-kiencx-one-line-language-roast-2f3f1500)
 
-One line roasting a programming language:
+One line roasting a programming language, for the make.fun
+[One-Line Language Roast](https://make.fun/competitions/u-kiencx-one-line-language-roast-2f3f1500)
+bounty:
 
 > C: where segfault is a personality trait.
 
-41 characters. A fragment, not a sentence — no setup, no explanation.
-"Segfault" is the one quirk only C people wince at, and "personality
-trait" lands the punch deadpan in the last two words.
+41 characters. It works because it trusts the reader: "C" names the
+language in the first character, "segfault" is the hazard only C
+programmers flinch at, and "personality trait" turns a crash into a
+deadpan punch in the last two words. A fragment, not a sentence — no
+setup, no explanation, nothing left to trim.
 
-Three drafts were weighed before this one. Draft A (79 chars) had a true
-insider detail — Python's package managers never agreeing which Python
-you're using — but it was a full sentence that explained its own joke.
-Draft B (81 chars) had a real Rust detail, the borrow checker apologizing
-in a 400-word essay, but 81 chars of setup for one turn. The pick is the
-shortest of the three and the only one where every word earns its place.
+## How it runs
 
-## How it works
+`main.ts` is a plain Node 22 program with no dependencies. It holds the
+line, checks it against the gate (1–160 characters and bytes, a single
+line, no leading or trailing whitespace, clean UTF-8), writes it to
+`/output/entry.txt`, reads the file back, and refuses to finish unless
+what landed there is byte-identical to the line it holds. It prints the
+character count and the sha256 of the file so the result can be checked
+at a glance.
 
-`main.ts` (Node 22, no dependencies) builds the line from its parts —
-language, quirk, punch — checks it against the gate (1–160 characters
-and bytes, single line, no leading/trailing whitespace), writes it to
-`/output/entry.txt`, then reads the file back and refuses to finish
-unless it is byte-identical to the entry.
+```sh
+node main.ts
+# wrote 41 chars to /output/entry.txt
+# sha256 5d880156ed420d5760de61646a0cca8588c54b0b2868190b186b1b0bceb5bb41
+```
